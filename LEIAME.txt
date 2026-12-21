@@ -1,0 +1,9 @@
+Brutal Doom (v22 test6) no navegador
+====================================
+1) Extraia TODO o zip (nao rode de dentro do zip).
+2) Dois cliques em JOGAR.bat (janela preta = servidor local, deixe aberta).
+3) No navegador clique em "Brutal Doom v22 (test6)", espere carregar (~175 MB)
+   e clique no jogo para capturar o mouse. ESC solta o mouse; ESC de novo abre o menu.
+Ctrl+Shift+D liga/desliga o debug (FPS).  F10 reinicia.
+Requer Windows + Chrome/Edge 125+. Para uso pessoal: nao publique doom2.wad nem o pk3.
+Engine: GZDoom (GPLv3) em WebAssembly - veja LICENSE.
