@@ -1,3 +1,14 @@
 [
-  { "name": "Brutal Doom v22 (test6)", "iwad": "doom2.wad", "mods": ["brutal22test6.pk3"], "lights": false }
+  { "group": "Doom II", "name": "Doom II + Brutal Doom", "iwad": "doom2.wad", "mods": ["brutal22test6.pk3"], "lights": false },
+  { "group": "Doom II", "name": "Doom II + Brutal Doom + Scythe 2", "iwad": "doom2.wad", "mods": ["brutal22test6.pk3", "scythe2.wad"], "lights": false },
+  { "group": "Doom II", "name": "Doom II + Scythe 2 (puro)", "iwad": "doom2.wad", "mods": ["scythe2.wad"], "lights": false },
+  { "group": "Doom II", "name": "Doom II + Ancient Aliens (puro)", "iwad": "doom2.wad", "mods": ["aaliens_v1_2.wad"], "lights": false },
+  { "group": "Doom II", "name": "Doom II (puro)", "iwad": "doom2.wad", "mods": [], "lights": false },
+
+  { "group": "Doom (Ultimate Doom)", "name": "Doom + Brutal Doom", "iwad": "doom.wad", "mods": ["brutal22test6.pk3"], "lights": false },
+  { "group": "Doom (Ultimate Doom)", "name": "Doom + Brutal Doom + SIGIL", "iwad": "doom.wad", "mods": ["brutal22test6.pk3", "SIGIL.wad"], "lights": false },
+  { "group": "Doom (Ultimate Doom)", "name": "Doom + SIGIL (puro)", "iwad": "doom.wad", "mods": ["SIGIL.wad"], "lights": false },
+  { "group": "Doom (Ultimate Doom)", "name": "Doom + Doom: The Way id Did (puro)", "iwad": "doom.wad", "mods": ["DTWID.wad"], "lights": false },
+  { "group": "Doom (Ultimate Doom)", "name": "Doom + Brutal Doom + The Way id Did", "iwad": "doom.wad", "mods": ["brutal22test6.pk3", "DTWID.wad"], "lights": false },
+  { "group": "Doom (Ultimate Doom)", "name": "Doom (puro)", "iwad": "doom.wad", "mods": [], "lights": false }
 ]

@@ -2,7 +2,8 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>Brutal Doom Web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Doom Web</title>
 <style>
   html, body {
     margin: 0; padding: 0;
@@ -108,6 +109,42 @@
   .err { color: #f88; }
   .warn { color: #fc6; }
   .trace { color: #6cf; }
+
+  #presets .grp { color: #888; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; text-align: left; margin-top: 6px; }
+  /* ---- Controles de celular ---- */
+  body.touch { overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #touch-ui { position: fixed; inset: 0; z-index: 40; pointer-events: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  #touch-ui[hidden] { display: none; }
+  #touch-ui .zone { position: absolute; pointer-events: auto; touch-action: none; }
+  #tz-move { left: 0; top: 25%; width: 38%; bottom: 0; }
+  #tz-look { right: 0; top: 0; width: 62%; bottom: 0; }
+  #joy-base { position: absolute; width: 130px; height: 130px; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); display: none; pointer-events: none; }
+  #joy-knob { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255,255,255,.4); }
+  #touch-ui .tb { position: absolute; pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center;
+    min-width: 46px; height: 46px; padding: 0 8px; box-sizing: border-box; border-radius: 26px; color: #fff; font: 700 13px system-ui, sans-serif;
+    background: rgba(20,20,20,.45); border: 2px solid rgba(255,255,255,.4); }
+  #touch-ui .tb.down, #touch-ui .tb.on { background: rgba(60,200,90,.7); }
+  #touch-ui .tb.sm { min-width: 40px; height: 40px; font-size: 12px; }
+  #tb-fire { right: 28px; bottom: 44px; width: 96px; height: 96px; border-radius: 50%; background: rgba(210,40,40,.5); font-size: 15px; }
+  #tb-fire.down { background: rgba(255,70,70,.8); }
+  #tb-use { right: 140px; bottom: 36px; width: 62px; height: 62px; border-radius: 50%; }
+  #tb-jump { right: 36px; bottom: 154px; width: 58px; height: 58px; border-radius: 50%; }
+  #tb-crouch { right: 110px; bottom: 112px; width: 52px; height: 52px; border-radius: 50%; font-size: 11px; }
+  #tb-run { left: 160px; bottom: 118px; }
+  #tb-reload { right: 214px; bottom: 36px; }
+  #tb-flash { right: 190px; bottom: 98px; }
+  #tb-prev { right: 96px; top: 12px; }
+  #tb-next { right: 36px; top: 12px; }
+  #tb-menu { left: 12px; top: 12px; }
+  #tb-map { left: 70px; top: 12px; }
+  #slots { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); display: flex; gap: 4px; pointer-events: none; }
+  #slots .tb { position: static; min-width: 38px; height: 38px; padding: 0; pointer-events: auto; border-radius: 8px; }
+  #menupad { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(4, 54px); gap: 6px; pointer-events: none;
+    background: rgba(0,0,0,.35); padding: 8px; border-radius: 12px; }
+  #menupad[hidden] { display: none; }
+  #menupad .tb { position: static; min-width: 0; width: 54px; height: 44px; padding: 0; border-radius: 8px; pointer-events: auto; }
+  #rotate-hint { display: none; position: fixed; inset: 0; z-index: 90; background: #000; color: #fff; align-items: center; justify-content: center; text-align: center; font: 600 18px system-ui, sans-serif; padding: 24px; }
+  @media (orientation: portrait) { body.touch #rotate-hint { display: flex; } }
 </style>
 </head>
 <body>
@@ -117,7 +154,7 @@
 
     <!-- State 1: picker modal (overlays canvas) -->
     <div id="picker-modal">
-      <h2>Brutal Doom</h2>
+      <h2>Doom Web</h2>
       <p>Escolha seus arquivos (ficam só no seu navegador).</p>
       <div id="presets"></div>
       <div class="picker-row">
@@ -140,6 +177,8 @@
           <option value="320x200">320 × 200 (clássico)</option>
         </select>
       </div>
+      <label class="opt"><input type="checkbox" id="mobile-chk"> Modo celular (controles de toque + tela cheia)</label>
+      <label class="opt" id="sens-row" style="display:none">Sensibilidade do olhar <input type="range" id="sens-range" min="1" max="8" step="0.5" value="3" style="vertical-align:middle;width:120px"></label>
       <label class="opt"><input type="checkbox" id="lights-chk"> Luzes dinâmicas (mais bonito, mais lento)</label>
       <label class="opt"><input type="checkbox" id="cache-chk" checked> Guardar arquivos neste navegador (não pede de novo) <button id="clear-cache" type="button">limpar</button></label>
       <label class="opt"><input type="checkbox" id="dbg-chk"> Mostrar debug (FPS / log) &mdash; no jogo: Ctrl+Shift+D</label>
@@ -176,7 +215,33 @@
       target 14.3ms (70 FPS) · 16.7ms (60) · 28.6ms (35 gametic) · click to pause
     </div>
   </div>
-  <div id="log"></div>
+  <div id="rotate-hint">Gire o celular para o modo horizontal (paisagem)</div>
+<div id="touch-ui" hidden>
+  <div id="tz-look" class="zone"></div>
+  <div id="tz-move" class="zone"></div>
+  <div id="joy-base"><div id="joy-knob"></div></div>
+  <div id="slots">
+    <div class="tb" data-key="Digit1">1</div><div class="tb" data-key="Digit2">2</div><div class="tb" data-key="Digit3">3</div><div class="tb" data-key="Digit4">4</div>
+    <div class="tb" data-key="Digit5">5</div><div class="tb" data-key="Digit6">6</div><div class="tb" data-key="Digit7">7</div>
+  </div>
+  <div id="tb-menu" class="tb sm" data-toggle="pad">&#9776;</div>
+  <div id="tb-map" class="tb sm" data-key="Tab">MAPA</div>
+  <div id="tb-prev" class="tb sm" data-wheel="-1">&#9664; ARMA</div>
+  <div id="tb-next" class="tb sm" data-wheel="1">ARMA &#9654;</div>
+  <div id="tb-fire" class="tb" data-fire="1">FOGO</div>
+  <div id="tb-use" class="tb" data-key="KeyE">USAR</div>
+  <div id="tb-jump" class="tb" data-key="Space">PULA</div>
+  <div id="tb-crouch" class="tb" data-key="KeyX">AGACHA</div>
+  <div id="tb-run" class="tb sm" data-toggle="run">CORRER</div>
+  <div id="tb-reload" class="tb sm" data-key="KeyR">R</div>
+  <div id="tb-flash" class="tb sm" data-key="KeyF">F</div>
+  <div id="menupad">
+    <div class="tb" data-key="Escape">ESC</div><div class="tb" data-key="ArrowUp">&#9650;</div><div class="tb" data-key="Enter">OK</div><div class="tb" data-sens="1">&#128065;+</div>
+    <div class="tb" data-key="ArrowLeft">&#9664;</div><div class="tb" data-key="ArrowDown">&#9660;</div><div class="tb" data-key="ArrowRight">&#9654;</div><div class="tb" data-sens="-1">&#128065;&minus;</div>
+    <div class="tb" data-key="KeyY">Y</div><div class="tb" data-key="KeyN">N</div>
+  </div>
+</div>
+<div id="log"></div>
 
 <script>
 // ============================================================================
@@ -568,6 +633,28 @@ async function readEntry(e, useCache) {
   return new Uint8Array(buf);
 }
 
+function lumpNames(b) {
+  const set = new Set();
+  try {
+    const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    const n = dv.getInt32(4, true), o = dv.getInt32(8, true);
+    for (let i = 0; i < n; i++) {
+      let t = '';
+      for (let j = 0; j < 8; j++) { const c = b[o + i * 16 + 8 + j]; if (!c) break; t += String.fromCharCode(c); }
+      set.add(t);
+    }
+  } catch (_) {}
+  return set;
+}
+// O GZDoom escolhe o jogo pelo conteudo; mas se o arquivo do Doom 1 completo veio com outro nome (ex.: doom1.wad), usa doom.wad.
+function sniffIwadName(b, name) {
+  const mg = magic4(b);
+  if (mg !== 'IWAD' && mg !== 'PWAD') return name;
+  const L = lumpNames(b);
+  if (L.has('E4M1') && L.has('DPHOOF') && !/^doom\.wad$/i.test(name)) return 'doom.wad';
+  return name;
+}
+
 function memPath(name, used) {
   let base = name.replace(/[^A-Za-z0-9._-]/g, '_'), p = '/' + base, n = 1;
   while (used.has(p)) p = '/' + (n++) + '_' + base;
@@ -581,13 +668,14 @@ async function startFromSelection() {
   try {
     const useCache = document.getElementById('cache-chk').checked;
     const iwadBytes = await readEntry(sel.iwad, useCache);
-    if (magic4(iwadBytes) !== 'IWAD') throw new Error(sel.iwad.name + ' não parece um IWAD (cabeçalho inválido). Use o doom2.wad / doom.wad / freedoom.');
+    const mg = magic4(iwadBytes);
+    if (mg !== 'IWAD' && mg !== 'PWAD') throw new Error(sel.iwad.name + ' não parece um WAD (cabeçalho inválido). Use o doom2.wad / doom.wad / freedoom.');
     const mods = [];
     for (const m of sel.mods) mods.push({ name: m.name, bytes: await readEntry(m, useCache) });
     if (useCache) {
       try { await IDB.set('selection', { iwad: { name: sel.iwad.name, size: sel.iwad.size }, mods: sel.mods.map(m => ({ name: m.name, size: m.size })) }); } catch (_) {}
     }
-    startGame({ name: sel.iwad.name, bytes: iwadBytes }, mods);
+    startGame({ name: sniffIwadName(iwadBytes, sel.iwad.name), bytes: iwadBytes }, mods);
   } catch (err) {
     setPickerStatus('Erro: ' + err.message, 'err');
     document.getElementById('play-mh').disabled = false;
@@ -595,10 +683,14 @@ async function startFromSelection() {
 }
 document.getElementById('play-mh').onclick = startFromSelection;
 
-async function fileExists(f) {   // GET e aborta apos os headers (nao baixa o arquivo)
+const _exists = new Map();
+async function fileExists(f) {   // GET e aborta apos os headers (nao baixa o arquivo); resultado em memoria
+  if (_exists.has(f)) return _exists.get(f);
   const c = new AbortController();
-  try { const r = await fetch(f, { signal: c.signal, cache: 'no-store' }); const ok = r.ok; c.abort(); return ok; }
-  catch (_) { return false; }
+  let ok = false;
+  try { const r = await fetch(f, { signal: c.signal, cache: 'no-store' }); ok = r.ok; c.abort(); } catch (_) {}
+  _exists.set(f, ok);
+  return ok;
 }
 
 // ---- Jogos prontos (games.json) --------------------------------------------
@@ -611,11 +703,15 @@ async function fileExists(f) {   // GET e aborta apos os headers (nao baixa o ar
     if (!r.ok) return;
     const list = await r.json();
     const box = document.getElementById('presets');
+    let lastGroup = '';
     for (const g of list) {
       const all = [g.iwad, ...(g.mods || [])];
       let ok = true;
       for (const f of all) { if (!(await fileExists(f))) { ok = false; break; } }
       if (!ok) continue;
+      if (g.group && g.group !== lastGroup) {
+        const h = document.createElement('div'); h.className = 'grp'; h.textContent = g.group; box.appendChild(h); lastGroup = g.group;
+      }
       const b = document.createElement('button');
       b.textContent = '▶ ' + g.name;
       b.onclick = async () => {
@@ -643,8 +739,158 @@ function startGame(iwad, mods) {
   document.getElementById('picker-modal').hidden = true;
   document.getElementById('timer-overlay').hidden = true;
   window.__gameStarted = true;
+  if (document.getElementById('mobile-chk').checked) TouchCtl.enable();
   bootEngineInWorker(iwad, mods, document.getElementById('lights-chk').checked);
 }
+
+
+// ============================================================================
+// Controles de celular: joystick (WASD), arrastar para olhar (mousemove),
+// botoes (teclas / mouse1 / roda). Tudo vira os mesmos eventos do teclado/mouse.
+// ============================================================================
+const TouchCtl = (() => {
+  const KEYS = {
+    KeyW:[87,'w'], KeyA:[65,'a'], KeyS:[83,'s'], KeyD:[68,'d'], Space:[32,' '], KeyX:[88,'x'], KeyE:[69,'e'],
+    ShiftLeft:[16,'Shift'], KeyR:[82,'r'], KeyF:[70,'f'], KeyY:[89,'y'], KeyN:[78,'n'], Tab:[9,'Tab'],
+    Digit1:[49,'1'], Digit2:[50,'2'], Digit3:[51,'3'], Digit4:[52,'4'], Digit5:[53,'5'], Digit6:[54,'6'], Digit7:[55,'7'],
+    Escape:[27,'Escape'], Enter:[13,'Enter'],
+    ArrowUp:[38,'ArrowUp'], ArrowDown:[40,'ArrowDown'], ArrowLeft:[37,'ArrowLeft'], ArrowRight:[39,'ArrowRight'],
+  };
+  let on = false, sens = 3, raf = 0, ldx = 0, ldy = 0, remX = 0, remY = 0;
+  const held = new Set();
+  const $ = (id) => document.getElementById(id);
+  try { const v = parseFloat(localStorage.getItem('dw_sens')); if (v >= 1 && v <= 8) sens = v; } catch (_) {}
+
+  function key(code, down) {
+    if (down === held.has(code) || !KEYS[code]) return;
+    if (down) held.add(code); else held.delete(code);
+    const kc = KEYS[code][0], k = KEYS[code][1];
+    for (const target of ['window', 'document']) {
+      postIfWorker({ type: 'input', target, evType: down ? 'keydown' : 'keyup', init: {
+        code, key: k, keyCode: kc, which: kc, charCode: 0, repeat: false,
+        shiftKey: held.has('ShiftLeft'), ctrlKey: false, altKey: false, metaKey: false,
+        location: code === 'ShiftLeft' ? 1 : 0, bubbles: true, cancelable: true } });
+    }
+  }
+  function mouse(evType, extra) {
+    postIfWorker({ type: 'input', target: 'canvas', evType, init: Object.assign({
+      clientX: 160, clientY: 100, offsetX: 160, offsetY: 100, movementX: 0, movementY: 0,
+      button: 0, buttons: 0, deltaX: 0, deltaY: 0, deltaZ: 0, deltaMode: 0,
+      shiftKey: false, ctrlKey: false, altKey: false, metaKey: false, bubbles: true, cancelable: true }, extra || {}) });
+  }
+  function flushLook() {
+    raf = 0;
+    const x = ldx * sens + remX, y = ldy * sens + remY;
+    ldx = ldy = 0;
+    const ix = Math.trunc(x), iy = Math.trunc(y);
+    remX = x - ix; remY = y - iy;
+    if (ix || iy) mouse('mousemove', { movementX: ix, movementY: iy });
+  }
+  function addLook(dx, dy) { ldx += dx; ldy += dy; if (!raf) raf = requestAnimationFrame(flushLook); }
+
+  function setupZones() {
+    const mz = $('tz-move'), lz = $('tz-look'), base = $('joy-base'), knob = $('joy-knob');
+    let mid = null, ox = 0, oy = 0, lid = null, lx = 0, ly = 0;
+    const R = 55;
+    const find = (list, id) => { for (const t of list) if (t.identifier === id) return t; return null; };
+    mz.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (mid !== null) return;
+      const t = e.changedTouches[0]; mid = t.identifier; ox = t.clientX; oy = t.clientY;
+      base.style.display = 'block'; base.style.left = (ox - 65) + 'px'; base.style.top = (oy - 65) + 'px';
+      knob.style.transform = 'translate(0,0)';
+    }, { passive: false });
+    mz.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const t = find(e.touches, mid); if (!t) return;
+      let dx = t.clientX - ox, dy = t.clientY - oy;
+      const d = Math.hypot(dx, dy);
+      if (d > R) { dx *= R / d; dy *= R / d; }
+      knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      const th = R * 0.3;
+      key('KeyW', dy < -th); key('KeyS', dy > th); key('KeyA', dx < -th); key('KeyD', dx > th);
+    }, { passive: false });
+    const mend = (e) => {
+      e.preventDefault();
+      if (!find(e.changedTouches, mid)) return;
+      mid = null; base.style.display = 'none';
+      key('KeyW', false); key('KeyS', false); key('KeyA', false); key('KeyD', false);
+    };
+    mz.addEventListener('touchend', mend, { passive: false });
+    mz.addEventListener('touchcancel', mend, { passive: false });
+
+    lz.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (lid !== null) return;
+      const t = e.changedTouches[0]; lid = t.identifier; lx = t.clientX; ly = t.clientY;
+    }, { passive: false });
+    lz.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const t = find(e.touches, lid); if (!t) return;
+      addLook(t.clientX - lx, t.clientY - ly); lx = t.clientX; ly = t.clientY;
+    }, { passive: false });
+    const lend = (e) => { e.preventDefault(); if (find(e.changedTouches, lid)) lid = null; };
+    lz.addEventListener('touchend', lend, { passive: false });
+    lz.addEventListener('touchcancel', lend, { passive: false });
+  }
+
+  function setupButtons() {
+    const pad = $('menupad');
+    document.querySelectorAll('#touch-ui .tb').forEach((b) => {
+      const k = b.dataset.key, fire = b.hasAttribute('data-fire'), wheel = b.dataset.wheel, tog = b.dataset.toggle, sd = b.dataset.sens;
+      b.addEventListener('touchstart', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        b.classList.add('down');
+        if (fire) mouse('mousedown', { button: 0, buttons: 1 });
+        else if (wheel) mouse('wheel', { deltaY: (+wheel) * 100 });
+        else if (sd) { sens = Math.min(8, Math.max(1, sens + (+sd) * 0.5)); try { localStorage.setItem('dw_sens', sens); } catch (_) {} const r = $('sens-range'); if (r) r.value = sens; }
+        else if (tog === 'pad') { pad.hidden = !pad.hidden; }
+        else if (tog === 'run') { const v = !held.has('ShiftLeft'); key('ShiftLeft', v); b.classList.toggle('on', v); }
+        else if (k) key(k, true);
+      }, { passive: false });
+      const up = (e) => {
+        e.preventDefault(); b.classList.remove('down');
+        if (fire) mouse('mouseup', { button: 0, buttons: 0 });
+        else if (k && !tog) key(k, false);
+      };
+      b.addEventListener('touchend', up, { passive: false });
+      b.addEventListener('touchcancel', up, { passive: false });
+    });
+    const r = $('sens-range'); if (r) r.value = sens;
+  }
+
+  let built = false;
+  return {
+    setSens(v) { sens = +v; try { localStorage.setItem('dw_sens', sens); } catch (_) {} },
+    getSens() { return sens; },
+    enable() {
+      if (on) return; on = true;
+      document.body.classList.add('touch');
+      $('touch-ui').hidden = false;
+      $('menupad').hidden = false;      // comeca com o pad de menu aberto (tela de titulo)
+      if (!built) { setupZones(); setupButtons(); built = true; }
+      try { const el = document.documentElement; (el.requestFullscreen || el.webkitRequestFullscreen || (() => Promise.resolve())).call(el).catch(() => {}); } catch (_) {}
+      try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (_) {}
+    },
+    onEngineReady() {
+      if (!on) return;
+      // celular nao tem pointer lock: avisa o engine que o "mouse" esta capturado, para usar movementX/Y
+      const send = () => postIfWorker({ type: 'pointerlock', locked: true });
+      send(); setTimeout(send, 1500); setTimeout(send, 5000);
+    },
+  };
+})();
+document.getElementById('sens-range').oninput = (e) => TouchCtl.setSens(e.target.value);
+(function mobileOption() {
+  const chk = document.getElementById('mobile-chk'), row = document.getElementById('sens-row'), res = document.getElementById('res-select'), rng = document.getElementById('sens-range');
+  rng.value = TouchCtl.getSens();
+  chk.onchange = () => {
+    row.style.display = chk.checked ? 'block' : 'none';
+    if (chk.checked && res.value === '1280x720') res.value = '960x540';
+    if (!chk.checked && res.value === '960x540') res.value = '1280x720';
+  };
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches) { chk.checked = true; chk.onchange(); }
+})();
 
 // ---- WAD/PK3 fetch ---------------------------------------------------------
 async function fetchWad(name) {
@@ -915,6 +1161,7 @@ function onWorkerMessage(m) {
     case 'ready':
       workerStats.alive = true;
       log('[worker] engine ready', 'ok');
+      TouchCtl.onEngineReady();
       break;
     case 'log':
       log(((m.stream === 'stderr') ? '[err] ' : '[out] ') + m.msg,

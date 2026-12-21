@@ -3,3 +3,4 @@
 brutal22test6.pk3 filter=lfs diff=lfs merge=lfs -text
 brutaldoom.pk3 filter=lfs diff=lfs merge=lfs -text
 brutal22test6 filter=lfs diff=lfs merge=lfs -text
+aaliens_v1_2.wad filter=lfs diff=lfs merge=lfs -text

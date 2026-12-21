@@ -1,9 +1,28 @@
-Brutal Doom (v22 test6) no navegador
-====================================
+Doom Web - Doom, Doom II, Brutal Doom e mapas no navegador
+==========================================================
+COMO JOGAR
 1) Extraia TODO o zip (nao rode de dentro do zip).
-2) Dois cliques em JOGAR.bat (janela preta = servidor local, deixe aberta).
-3) No navegador clique em "Brutal Doom v22 (test6)", espere carregar (~175 MB)
-   e clique no jogo para capturar o mouse. ESC solta o mouse; ESC de novo abre o menu.
-Ctrl+Shift+D liga/desliga o debug (FPS).  F10 reinicia.
-Requer Windows + Chrome/Edge 125+. Para uso pessoal: nao publique doom2.wad nem o pk3.
+2) Dois cliques em JOGAR.bat (a janela preta e o servidor local: deixe aberta).
+3) No navegador, clique no jogo desejado. Cada botao carrega so o que precisa.
+4) Clique no jogo para capturar o mouse. ESC solta o mouse; ESC de novo abre o menu.
+
+JOGOS INCLUIDOS
+Doom II: Brutal Doom | Brutal Doom + Scythe 2 | Scythe 2 | Ancient Aliens | puro
+Doom:    Brutal Doom | Brutal Doom + SIGIL | SIGIL | Doom: The Way id Did | Brutal Doom + DTWID | puro
+(Ancient Aliens roda sem Brutal Doom, pois e uma conversao com monstros proprios.)
+Dica: use as opcoes de IWAD/mods para escolher outros arquivos (o Brutal Doom deve vir primeiro).
+
+CELULAR (Android + Chrome)
+Marque "Modo celular" no menu. Joystick a esquerda, arraste a direita para olhar,
+botoes FOGO/USAR/PULA/AGACHA/CORRER, troca de arma e teclas 1-7. O botao de menu
+abre o pad de navegacao (setas, OK, ESC). Ajuste a sensibilidade pelo menu ou pelos botoes do olho.
+Em celulares fracos o Brutal Doom e os mapas grandes podem nao caber na memoria.
+
+ATALHOS (PC): Ctrl+Shift+D = debug/FPS | F10 = reiniciar
+
+CREDITOS
+Doom / Doom II: id Software (arquivos do usuario; uso pessoal).
+Brutal Doom v22 (test): Sergeant_Mark_IV e colaboradores.
+Scythe 2: Erik Alm.   Ancient Aliens: Skillsaw.   SIGIL: John Romero.   Doom: The Way id Did: veja creditos/DTWID.txt.
 Engine: GZDoom (GPLv3) em WebAssembly - veja LICENSE.
+Nao publique estes arquivos: doom.wad/doom2.wad sao comerciais e os mods tem licencas proprias.
